@@ -1,0 +1,105 @@
+<div class="form-container">
+  <mat-card class="leave-form-card">
+    <mat-card-header class="form-header">
+      <mat-card-title>Submit Leave Request</mat-card-title>
+      <mat-card-subtitle>Please provide your leave details below</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        <mat-icon>check_circle</mat-icon>
+        <span>{{ successMessage }}</span>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Form Error -->
+      <div *ngIf="form.hasError('invalidDateRange') && form.touched" class="alert alert-error">
+        <mat-icon>error</mat-icon>
+        <span>{{ getFormError() }}</span>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+        <!-- Employee ID Field -->
+        <mat-form-field class="full-width">
+          <mat-label>Employee ID *</mat-label>
+          <input
+            matInput
+            formControlName="employeeId"
+            placeholder="e.g., EMP001"
+            type="text" />
+          <mat-error *ngIf="getErrorMessage('employeeId')">{{ getErrorMessage('employeeId') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Start Date Field -->
+        <mat-form-field class="half-width">
+          <mat-label>Start Date *</mat-label>
+          <input 
+            matInput 
+            [matDatepicker]="startPicker" 
+            [min]="minDate"
+            formControlName="startDate"
+            readonly />
+          <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+          <mat-datepicker #startPicker></mat-datepicker>
+          <mat-error *ngIf="getErrorMessage('startDate')">{{ getErrorMessage('startDate') }}</mat-error>
+        </mat-form-field>
+
+        <!-- End Date Field -->
+        <mat-form-field class="half-width">
+          <mat-label>End Date *</mat-label>
+          <input 
+            matInput 
+            [matDatepicker]="endPicker" 
+            [min]="minDate"
+            formControlName="endDate"
+            readonly />
+          <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+          <mat-datepicker #endPicker></mat-datepicker>
+          <mat-error *ngIf="getErrorMessage('endDate')">{{ getErrorMessage('endDate') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Reason Field -->
+        <mat-form-field class="full-width">
+          <mat-label>Reason for Leave *</mat-label>
+          <textarea
+            matInput
+            formControlName="reason"
+            placeholder="Please provide the reason for your leave request"
+            rows="4"
+            maxlength="500"></textarea>
+          <mat-hint align="end">{{ form.get('reason')?.value?.length || 0 }}/500</mat-hint>
+          <mat-error *ngIf="getErrorMessage('reason')">{{ getErrorMessage('reason') }}</mat-error>
+        </mat-form-field>
+
+        <!-- Submit Button -->
+        <div class="button-group">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || isSubmitting"
+            class="submit-btn">
+            <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+            <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
+            {{ isSubmitting ? 'Submitting...' : 'Submit' }}
+          </button>
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="form.reset()"
+            [disabled]="isSubmitting"
+            class="reset-btn">
+            <mat-icon>refresh</mat-icon>
+            Clear
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

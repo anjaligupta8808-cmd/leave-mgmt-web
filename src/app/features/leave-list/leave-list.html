@@ -1,0 +1,61 @@
+<div class="leave-list-container">
+  <mat-card class="list-card">
+    <mat-card-header class="list-header">
+      <mat-card-title>My Leave Requests</mat-card-title>
+      <mat-card-subtitle>View all your submitted leave requests</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content *ngIf="leaves && leaves.length > 0; else noLeaves">
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="leaves" class="leaves-table">
+          <!-- Employee ID Column -->
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef>Employee ID</th>
+            <td mat-cell *matCellDef="let l">{{ l.employeeId }}</td>
+          </ng-container>
+
+          <!-- Start Date Column -->
+          <ng-container matColumnDef="startDate">
+            <th mat-header-cell *matHeaderCellDef>Start Date</th>
+            <td mat-cell *matCellDef="let l">{{ l.startDate | date: 'MMM dd, yyyy' }}</td>
+          </ng-container>
+
+          <!-- End Date Column -->
+          <ng-container matColumnDef="endDate">
+            <th mat-header-cell *matHeaderCellDef>End Date</th>
+            <td mat-cell *matCellDef="let l">{{ l.endDate | date: 'MMM dd, yyyy' }}</td>
+          </ng-container>
+
+          <!-- Reason Column -->
+          <ng-container matColumnDef="reason">
+            <th mat-header-cell *matHeaderCellDef>Reason</th>
+            <td mat-cell *matCellDef="let l">{{ l.reason | slice: 0:30 }}{{ l.reason?.length > 30 ? '...' : '' }}</td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let l">
+              <mat-chip [ngClass]="'status-' + (l.status | lowercase)">
+                <mat-icon *ngIf="l.status === 'Approved' || l.status === 'Submitted'">check_circle</mat-icon>
+                <mat-icon *ngIf="l.status === 'Rejected'">cancel</mat-icon>
+                <mat-icon *ngIf="l.status === 'Pending'">schedule</mat-icon>
+                {{ l.status }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+
+    <ng-template #noLeaves>
+      <div class="no-data">
+        <mat-icon>inbox</mat-icon>
+        <p>No leave requests found. Start by submitting a new request.</p>
+      </div>
+    </ng-template>
+  </mat-card>
+</div>

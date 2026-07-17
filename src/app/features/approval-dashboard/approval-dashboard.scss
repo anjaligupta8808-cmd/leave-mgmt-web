@@ -1,0 +1,163 @@
+.approval-container {
+  padding: 24px;
+}
+
+.approval-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.approval-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px !important;
+  margin: -16px -16px 24px -16px;
+  border-radius: 12px 12px 0 0;
+
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 !important;
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  mat-card-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+  }
+}
+
+mat-card-content {
+  padding: 24px !important;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.approval-table {
+  width: 100%;
+  min-width: 700px;
+
+  th {
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    font-weight: 600;
+    padding: 16px;
+    text-align: left;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+    color: #555;
+  }
+}
+
+.approval-row {
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(102, 126, 234, 0.04);
+  }
+}
+
+.reason-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-btn {
+  &.approve-btn {
+    color: #28a745;
+    &:hover {
+      background-color: rgba(40, 167, 69, 0.1);
+    }
+  }
+
+  &.reject-btn {
+    color: #dc3545;
+    &:hover {
+      background-color: rgba(220, 53, 69, 0.1);
+    }
+  }
+}
+
+.no-approvals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  color: #999;
+
+  mat-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #e0e0e0;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #999;
+  }
+}
+
+@media (max-width: 768px) {
+  .approval-container {
+    padding: 16px;
+  }
+
+  .approval-header {
+    padding: 16px !important;
+    margin: -16px -16px 16px -16px;
+  }
+
+  th {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+
+  td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .reason-cell {
+    max-width: 100px;
+  }
+}

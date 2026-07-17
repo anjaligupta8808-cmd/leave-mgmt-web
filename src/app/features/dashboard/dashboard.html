@@ -1,0 +1,17 @@
+<app-header></app-header>
+
+<mat-sidenav-container class="dashboard-container" autosize>
+  <mat-sidenav #sidenav 
+    class="dashboard-sidenav"
+    mode="side"
+    [opened]="!isMobile"
+    [disableClose]="!isMobile">
+    <app-sidebar></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="dashboard-content">
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
